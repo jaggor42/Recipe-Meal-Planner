@@ -1,7 +1,7 @@
 """CPS 310 Recipe & Meal Planner starter application."""
 import random
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal, scale_recipe
 
 
 def display_recipe(recipe):
@@ -62,7 +62,8 @@ def main():
         print("4. View recipe details")
         print("5. Search recipes by ingredient")
         print("6. Random meal suggestion")
-        print("7. Exit")
+        print("7. Scale recipe by servings")
+    print("8. Exit")
 
         choice = input("\nChoose an option: ").strip()
 
@@ -87,10 +88,30 @@ def main():
                 print("\nSuggested meal:")
                 display_recipe(recipe)
         elif choice == "7":
+            list_recipes(recipes)
+
+            if not recipes:
+                continue
+
+            try:
+                selection = int(input("Enter recipe number: "))
+
+                if selection < 1 or selection > len(recipes):
+                    print("Invalid selection.")
+                    continue
+
+                servings = int(input("Enter desired servings: "))
+                scaled = scale_recipe(recipes[selection - 1], servings)
+                display_recipe(scaled)
+
+            except ValueError as error:
+                print(f"Invalid input: {error}")
+
+        elif choice == "8":
             print("Goodbye!")
             break
         else:
-            print("Invalid option. Please choose 1-7.")
+            print("Invalid option. Please choose 1-8.")
 
 
 if __name__ == "__main__":
