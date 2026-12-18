@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal
 
 
 def test_search_by_name_finds_partial_match():
@@ -115,3 +115,30 @@ def test_search_by_ingredient_empty_input():
         {"name": "Salad", "ingredients": [{"name": "Lettuce"}]}
     ]
     assert search_by_ingredient(recipes, "   ") == []
+
+
+def test_random_meal_multiple_recipes():
+    recipes = [
+        {"name": "Chicken Pasta"},
+        {"name": "Salad"},
+        {"name": "Tacos"},
+    ]
+    assert suggest_random_meal(recipes) in recipes
+
+
+def test_random_meal_single_recipe():
+    recipes = [{"name": "Chicken Pasta"}]
+    assert suggest_random_meal(recipes) == recipes[0]
+
+
+def test_random_meal_empty_list():
+    assert suggest_random_meal([]) is None
+
+
+def test_random_meal_preserves_recipes():
+    recipes = [{"name": "Pasta"}, {"name": "Salad"}]
+    original = recipes.copy()
+
+    suggest_random_meal(recipes)
+
+    assert recipes == original

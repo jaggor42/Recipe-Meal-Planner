@@ -1,7 +1,7 @@
 """Utility functions for the Recipe & Meal Planner."""
 
 import json
-
+import random
 
 def load_config(filename):
     """Load application configuration from a JSON file."""
@@ -50,3 +50,11 @@ def search_by_ingredient(recipes, ingredient):
             for item in recipe["ingredients"]
         )
     ]
+
+
+def suggest_random_meal(recipes):
+    """Return a random recipe or None if no recipes exist."""
+    if not recipes:
+        return None
+
+    return random.choice(recipes)
