@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient
 
 
 def test_search_by_name_finds_partial_match():
@@ -79,3 +79,39 @@ def test_load_recipes_reads_json(tmp_path):
     ]
     recipe_file.write_text(json.dumps(sample), encoding="utf-8")
     assert load_recipes(recipe_file) == sample
+
+
+def test_search_by_ingredient_finds_match():
+    recipes = [
+        {"name": "Chicken Pasta", "ingredients": [{"name": "Chicken"}]},
+        {"name": "Salad", "ingredients": [{"name": "Lettuce"}]},
+    ]
+    assert search_by_ingredient(recipes, "chicken") == [recipes[0]]
+
+
+def test_search_by_ingredient_partial_match():
+    recipes = [
+        {"name": "Pasta", "ingredients": [{"name": "Olive Oil"}]}
+    ]
+    assert search_by_ingredient(recipes, "olive") == recipes
+
+
+def test_search_by_ingredient_case_insensitive():
+    recipes = [
+        {"name": "Pasta", "ingredients": [{"name": "Tomato"}]}
+    ]
+    assert search_by_ingredient(recipes, "TOMATO") == recipes
+
+
+def test_search_by_ingredient_no_match():
+    recipes = [
+        {"name": "Salad", "ingredients": [{"name": "Lettuce"}]}
+    ]
+    assert search_by_ingredient(recipes, "chicken") == []
+
+
+def test_search_by_ingredient_empty_input():
+    recipes = [
+        {"name": "Salad", "ingredients": [{"name": "Lettuce"}]}
+    ]
+    assert search_by_ingredient(recipes, "   ") == []

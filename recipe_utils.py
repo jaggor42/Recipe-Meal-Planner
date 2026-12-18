@@ -33,3 +33,20 @@ def filter_by_category(recipes, category):
         for recipe in recipes
         if recipe["category"].lower() == category
     ]
+
+
+def search_by_ingredient(recipes, ingredient):
+    """Return recipes containing the requested ingredient."""
+    ingredient = ingredient.strip().lower()
+
+    if not ingredient:
+        return []
+
+    return [
+        recipe
+        for recipe in recipes
+        if any(
+            ingredient in item["name"].lower()
+            for item in recipe["ingredients"]
+        )
+    ]
