@@ -48,4 +48,27 @@ python -m pytest -v
 python3 -m pytest -v
 ```
 
-You are expected to make your own design decisions as you extend the project during the final project.
+## Final Project Features
+
+### Search by Ingredient — Completed
+Users can search for recipes containing a specific ingredient. The search supports partial matches, ignores capitalization, and handles empty searches.
+
+### Random Meal Suggestion — Completed
+Users can receive a randomly selected recipe from the available recipe collection. If no recipes are available, the application displays an appropriate message.
+
+### Scale Recipes by Servings — Planned
+Users will be able to adjust the number of servings for a recipe and automatically calculate the required ingredient quantities.
+
+## Development Progress
+
+The project uses GitHub Issues, feature branches, pull requests, and pytest to organize development and verify functionality.
+
+### Testing
+
+The test suite includes the original starter tests and nine additional tests covering ingredient searches and random meal suggestions.
+
+To run the tests:
+
+```bash
+python -m pytest -q
+```
