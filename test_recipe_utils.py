@@ -1,6 +1,7 @@
 """Tests for the starter Recipe & Meal Planner."""
 
 import json
+import pytest
 
 from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal, scale_recipe
 
