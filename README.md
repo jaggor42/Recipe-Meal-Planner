@@ -1,4 +1,4 @@
-# CPS 310 Final Project Starter
+# CPS 310 Final Project 
 ## Recipe & Meal Planner
 
 This repository contains the starter code for the CPS 310 final project.
@@ -12,10 +12,20 @@ The application currently supports:
 - viewing recipe details
 - loading basic configuration from `config.json`
 
-This is intentionally a **starter project**, not a finished application.
 
 ## Setup
+Clone the repository:
 
+git clone https://github.com/jaggor42/Recipe-Meal-Planner.git
+cd Recipe-Meal-Planner
+
+Install the required dependencies:
+
+python -m pip install -r requirements.txt
+
+Running the Application
+
+python app.py
 ### Windows
 
 ```powershell
@@ -35,6 +45,7 @@ python3 app.py
 ```
 
 ## Run Tests
+python -m pytest -q
 
 ### Windows
 
@@ -56,7 +67,7 @@ Users can search for recipes containing a specific ingredient. The search suppor
 ### Random Meal Suggestion — Completed
 Users can receive a randomly selected recipe from the available recipe collection. If no recipes are available, the application displays an appropriate message.
 
-### Scale Recipes by Servings — Planned
+### Scale Recipes by Servings — Completed
 Users will be able to adjust the number of servings for a recipe and automatically calculate the required ingredient quantities.
 
 ## Development Progress
@@ -65,10 +76,20 @@ The project uses GitHub Issues, feature branches, pull requests, and pytest to o
 
 ### Testing
 
-The test suite includes the original starter tests and nine additional tests covering ingredient searches and random meal suggestions.
+The test suite includes seven original starter tests and 19 additional tests covering ingredient searches, random meal suggestions, recipe scaling, invalid input, and preservation of original recipe data.
 
 To run the tests:
 
-```bash
-python -m pytest -q
-```
+    python -m pytest -q
+
+## AI-Assisted Development
+
+ChatGPT was used to assist with implementation and documentation. Suggestions were reviewed and tested during development.
+
+## Security and Privacy
+
+The application uses local JSON data and does not require personal information or account credentials.
+
+## Remaining Improvements
+
+Docker configuration, continuous integration, and a more thorough security review remain unfinished.
