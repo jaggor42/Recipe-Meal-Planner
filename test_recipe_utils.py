@@ -2,7 +2,7 @@
 
 import json
 
-from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal
+from recipe_utils import filter_by_category, load_config, load_recipes, search_by_name, search_by_ingredient, suggest_random_meal, scale_recipe
 
 
 def test_search_by_name_finds_partial_match():
@@ -142,3 +142,70 @@ def test_random_meal_preserves_recipes():
     suggest_random_meal(recipes)
 
     assert recipes == original
+
+def test_scale_recipe_double_servings():
+    recipe = {
+        "servings": 4,
+        "ingredients": [{"name": "Rice", "quantity": 2}]
+    }
+    result = scale_recipe(recipe, 8)
+
+    assert result["servings"] == 8
+    assert result["ingredients"][0]["quantity"] == 4
+
+
+def test_scale_recipe_half_servings():
+    recipe = {
+        "servings": 4,
+        "ingredients": [{"name": "Rice", "quantity": 2}]
+    }
+    result = scale_recipe(recipe, 2)
+
+    assert result["ingredients"][0]["quantity"] == 1
+
+
+def test_scale_recipe_same_servings():
+    recipe = {
+        "servings": 4,
+        "ingredients": [{"name": "Rice", "quantity": 2}]
+    }
+
+    assert scale_recipe(recipe, 4) == recipe
+
+
+@pytest.mark.parametrize("servings", [0, -1, 2.5, "four"])
+def test_scale_recipe_invalid_servings(servings):
+    recipe = {"servings": 4, "ingredients": []}
+
+    with pytest.raises(ValueError):
+        scale_recipe(recipe, servings)
+
+
+def test_scale_recipe_preserves_original():
+    recipe = {
+        "servings": 4,
+        "ingredients": [{"name": "Rice", "quantity": 2}]
+    }
+
+    scale_recipe(recipe, 8)
+
+    assert recipe["servings"] == 4
+    assert recipe["ingredients"][0]["quantity"] == 2
+
+
+def test_scale_recipe_invalid_original_servings():
+    recipe = {"servings": 0, "ingredients": []}
+
+    with pytest.raises(ValueError):
+        scale_recipe(recipe, 4)
+
+
+def test_scale_recipe_fractional_quantity():
+    recipe = {
+        "servings": 4,
+        "ingredients": [{"name": "Chicken", "quantity": 1.5}]
+    }
+
+    result = scale_recipe(recipe, 2)
+
+    assert result["ingredients"][0]["quantity"] == 0.75
